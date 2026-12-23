@@ -1,0 +1,302 @@
+/* dashboard.css – Dedicated Dashboard Styles */
+
+.dashboard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Hero / Greeting Bar */
+.dashboard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-left h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-left p {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 4 KPI Metrics Grid (Exactly like reference) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.metric-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition-fast);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+}
+
+.metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.metric-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.metric-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.metric-icon-badge.green {
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+
+.metric-icon-badge.amber {
+  background-color: #fffbeb;
+  color: #d97706;
+}
+
+.metric-icon-badge.blue {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.metric-icon-badge.purple {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+}
+
+.metric-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.metric-subtext {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.metric-subtext.highlight-green {
+  color: var(--color-primary-600);
+  font-weight: 600;
+}
+
+.metric-subtext.highlight-amber {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* Two-Column Grid */
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 22px;
+}
+
+.grid-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.grid-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Quick Actions List (Reference styled) */
+.quick-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-action-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #fafbfc;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.quick-action-item .action-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quick-action-item .action-left i {
+  color: var(--color-primary-600);
+}
+
+.quick-action-item:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary-300);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.08);
+  transform: translateX(2px);
+  color: var(--color-primary-700);
+}
+
+.quick-action-item .action-arrow {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* Filter Pills on Cards */
+.filter-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background-color: var(--color-primary-600);
+  color: #ffffff;
+  border-color: var(--color-primary-600);
+}
+
+/* Charts Wrapper */
+.charts-dual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.chart-card-inner {
+  background: #fafbfc;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.chart-card-inner h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 12px;
+}
+
+.chart-container-fixed {
+  position: relative;
+  height: 220px;
+  width: 100%;
+}
+
+/* Activity Feed */
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-500);
+  margin-top: 5px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.timeline-dot.amber {
+  background-color: #f59e0b;
+  box-shadow: 0 0 0 3px #fef3c7;
+}
+
+.timeline-dot.blue {
+  background-color: #3b82f6;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-text {
+  font-size: 0.82rem;
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+.timeline-text strong {
+  font-weight: 700;
+}
+
+.timeline-time {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}

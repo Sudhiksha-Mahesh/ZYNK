@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <defs>
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1736" />
+      <stop offset="100%" stop-color="#050d24" />
+    </linearGradient>
+    <linearGradient id="iconSmile" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="iconArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#4ADE80" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background tile with smooth rounded corners -->
+  <rect width="64" height="64" rx="14" fill="url(#iconBg)" />
+
+  <!-- Stylized Z letter -->
+  <path d="M 16 18 L 42 18 L 42 24 L 25 40 L 44 40 L 44 46 L 16 46 L 16 40 L 33 24 L 16 24 Z" 
+        fill="#FFFFFF" />
+
+  <!-- Upward Launch Arrow on top right -->
+  <g transform="translate(42, 10)">
+    <polygon points="4,10 14,2 15,14 10,12 8,13" fill="url(#iconArrow)" />
+  </g>
+
+  <!-- Cyan-Green curved smile swoosh -->
+  <path d="M 18 51 C 28 58 40 58 50 51 C 42 55 26 55 18 51 Z" 
+        fill="url(#iconSmile)" />
+</svg>

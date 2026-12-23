@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zynk – Redirecting...</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <script>
+    const session = localStorage.getItem('zynk_session') || sessionStorage.getItem('zynk_session');
+    if (session) {
+      window.location.href = 'app.html';
+    } else {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body style="background-color: #f8fafc;">
+</body>
+</html>

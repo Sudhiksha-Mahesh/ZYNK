@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 115" width="100%" height="100%">
+  <defs>
+    <!-- Gradient for Smile Swoosh: Cyan to Lime Green for Dark Background -->
+    <linearGradient id="zynkSmileGradWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#4ADE80" />
+    </linearGradient>
+
+    <!-- Gradient for Arrow -->
+    <linearGradient id="zynkArrowGradWhite" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+
+  <g id="zynk-logo-white">
+    <!-- Pure White Typography: 'zynk' -->
+    <text x="16" y="80" 
+          textLength="188" 
+          lengthAdjust="spacingAndGlyphs" 
+          font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="76" 
+          font-weight="900" 
+          letter-spacing="-1.5px" 
+          fill="#FFFFFF">zynk</text>
+
+    <!-- Upward launch arrow over 'k' -->
+    <g transform="translate(198, 8)">
+      <!-- Arrow stem / curved launch trail -->
+      <path d="M 2 26 C 6 20 12 14 17 8 L 22 13 C 17 19 11 25 6 30 Z" 
+            fill="url(#zynkArrowGradWhite)" opacity="0.95" />
+      <!-- Stylized Arrowhead -->
+      <polygon points="10,13 28,0 30,22 21,18 17,20" 
+               fill="url(#zynkArrowGradWhite)" />
+    </g>
+
+    <!-- Curved Smile / Swoosh under 'y', 'n', 'k' -->
+    <path d="M 98 88 C 132 108 175 108 212 88 C 175 102 132 102 98 88 Z" 
+          fill="url(#zynkSmileGradWhite)" />
+  </g>
+</svg>

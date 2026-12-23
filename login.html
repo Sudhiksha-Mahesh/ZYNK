@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – Zynk</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg" />
+  <link rel="alternate icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Theme CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 20%, #ecfdf5 0%, #f8fafc 70%);
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .brand-header-auth {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-logo-auth {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+      border-radius: var(--radius-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .brand-title-auth {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-text-main);
+    }
+
+    .brand-tagline-auth {
+      font-size: 0.88rem;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 32px 36px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+      margin-bottom: 6px;
+    }
+
+    .auth-card-subtitle {
+      font-size: 0.84rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .demo-credentials-banner {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 22px;
+    }
+
+    .demo-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-primary-800);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .demo-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .demo-pill-btn {
+      flex: 1;
+      padding: 6px 10px;
+      background: #ffffff;
+      border: 1px solid #86efac;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-primary-700);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all var(--transition-fast);
+    }
+
+    .demo-pill-btn:hover {
+      background: #dcfce7;
+      border-color: #4ade80;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-left {
+      position: absolute;
+      left: 12px;
+      color: var(--color-text-muted);
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      font-size: 0.9rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: #fafbfc;
+      color: var(--color-text-main);
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--color-primary-500);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .toggle-pw-btn:hover {
+      color: var(--color-text-main);
+    }
+
+    .form-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-size: 0.82rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      accent-color: var(--color-primary-600);
+      width: 16px;
+      height: 16px;
+    }
+
+    .forgot-link {
+      color: var(--color-primary-600);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-submit-login {
+      width: 100%;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      background-color: var(--color-primary-600);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit-login:hover {
+      background-color: var(--color-primary-700);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .auth-error-alert {
+      display: none;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-success-alert {
+      display: none;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #059669;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="brand-header-auth">
+      <div style="display: flex; justify-content: center; margin-bottom: 10px;">
+        <img src="assets/logo.svg" alt="Zynk" style="height: 56px; width: auto; max-width: 220px; object-fit: contain;" />
+      </div>
+      <p class="brand-tagline-auth">From cart to cash, effortlessly.</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 class="auth-card-title">Welcome back</h2>
+      <p class="auth-card-subtitle">Sign in to manage orders, bills, and customers.</p>
+
+      <!-- 1-Click Demo Login Bar -->
+      <div class="demo-credentials-banner">
+        <div class="demo-title">
+          <i data-lucide="zap" style="width: 13px; height: 13px;"></i>
+          <span>1-Click Demo Fill</span>
+        </div>
+        <div class="demo-btn-row">
+          <button type="button" class="demo-pill-btn" id="fillAdminBtn">
+            <i data-lucide="shield-check" style="width: 13px; height: 13px;"></i>
+            <span>Admin</span>
+          </button>
+          <button type="button" class="demo-pill-btn" id="fillStaffBtn">
+            <i data-lucide="user" style="width: 13px; height: 13px;"></i>
+            <span>Staff</span>
+          </button>
+        </div>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <div class="input-wrapper">
+            <i data-lucide="mail" class="input-icon-left" style="width: 16px; height: 16px;"></i>
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="e.g. admin@zynk.demo"
+              required
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="lock" class="input-icon-left" style="width: 16px; height: 16px;"></i>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" id="togglePwd" class="toggle-pw-btn" title="Toggle password visibility">
+              <i data-lucide="eye" id="eyeIcon" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-meta-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Remember me</span>
+          </label>
+          <a href="#" id="forgotPwd" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-submit-login">
+          <span>Sign In</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+
+        <div id="errorAlert" class="auth-error-alert" style="display: none;">
+          <i data-lucide="alert-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+          <span id="errorMsgText"></span>
+        </div>
+
+        <div id="successAlert" class="auth-success-alert" style="display: none;">
+          <i data-lucide="check-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+          <span>Signing in... Redirecting to workspace</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { login } from './js/auth.js';
+
+    if (window.lucide) window.lucide.createIcons();
+
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const pwdInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePwd');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorMsgText = document.getElementById('errorMsgText');
+    const successAlert = document.getElementById('successAlert');
+    const loginBtn = document.getElementById('loginBtn');
+
+    // 1-Click demo fill buttons
+    document.getElementById('fillAdminBtn').addEventListener('click', () => {
+      emailInput.value = 'admin@zynk.demo';
+      pwdInput.value = 'Admin@123';
+      hideError();
+    });
+
+    document.getElementById('fillStaffBtn').addEventListener('click', () => {
+      emailInput.value = 'staff@zynk.demo';
+      pwdInput.value = 'Staff@123';
+      hideError();
+    });
+
+    // Toggle Password
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      toggleBtn.innerHTML = isPwd
+        ? '<i data-lucide="eye-off" style="width: 16px; height: 16px;"></i>'
+        : '<i data-lucide="eye" style="width: 16px; height: 16px;"></i>';
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    // Forgot password demo
+    document.getElementById('forgotPwd').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Demo Mode: In production, a secure password reset link will be sent to your email. For demo access, use Admin@123 or Staff@123.');
+    });
+
+    function showError(msg) {
+      errorMsgText.textContent = msg;
+      errorAlert.style.display = 'flex';
+      successAlert.style.display = 'none';
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function hideError() {
+      errorAlert.style.display = 'none';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      hideError();
+
+      const email = emailInput.value.trim();
+      const password = pwdInput.value;
+      const remember = document.getElementById('rememberMe').checked;
+
+      // Loading state
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span>Verifying...</span>';
+
+      setTimeout(() => {
+        const result = login(email, password, remember);
+
+        if (result.success) {
+          successAlert.style.display = 'flex';
+          if (window.lucide) window.lucide.createIcons();
+          sessionStorage.setItem('zynk_just_logged_in', '1');
+
+          const overlay = document.createElement('div');
+          overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0f172a 0%,#064e3b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#ffffff;opacity:0;transition:opacity 0.35s ease;';
+          overlay.innerHTML = `
+            <div style="width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.2);animation:zynkPulse 1.2s ease-in-out infinite;">
+              <img src="assets/logo-icon.svg" alt="Zynk" style="width:36px;height:36px;" />
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;">Welcome, ${result.user?.name || 'back'}!</div>
+              <div style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin-top:4px;">Preparing your workspace...</div>
+            </div>
+            <div style="width:180px;height:4px;background:rgba(255,255,255,0.15);border-radius:9999px;overflow:hidden;">
+              <div style="width:100%;height:100%;background:#10b981;transform-origin:left;animation:zynkBar 0.9s ease-out forwards;"></div>
+            </div>
+          `;
+          const style = document.createElement('style');
+          style.textContent = `
+            @keyframes zynkPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+            @keyframes zynkBar { from{transform:scaleX(0);} to{transform:scaleX(1);} }
+          `;
+          document.head.appendChild(style);
+          document.body.appendChild(overlay);
+          requestAnimationFrame(() => { overlay.style.opacity = '1'; });
+
+          setTimeout(() => {
+            window.location.href = 'app.html';
+          }, 950);
+        } else {
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>';
+          showError(result.message);
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }, 350);
+    });
+  </script>
+</body>
+</html>
